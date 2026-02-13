@@ -9,7 +9,7 @@
             margin: 0; 
             height: 100vh; 
             background-color: #ffe4e6; /* Light Pink Background */
-            color: #b91c1c; /* Deep Red Text for contrast */
+            color: #b91c1c; 
             font-family: 'serif'; 
             display: flex; 
             flex-direction: column; 
@@ -20,7 +20,7 @@
             position: relative;
         }
 
-        /* Hearts Watermark Background */
+        /* Hearts Watermark */
         .watermark {
             position: absolute;
             top: 0;
@@ -29,20 +29,20 @@
             height: 100%;
             pointer-events: none;
             z-index: 1;
-            opacity: 0.15;
+            opacity: 0.2;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-around;
             align-content: space-around;
-            font-size: 40px;
         }
+        .watermark span { font-size: 35px; margin: 15px; }
 
-        .ring { font-size: 100px; margin-bottom: 20px; z-index: 10; filter: drop-shadow(0 0 10px rgba(0,204,255,0.5)); }
+        .ring { font-size: 90px; margin-bottom: 10px; z-index: 10; filter: drop-shadow(0 0 10px rgba(0,204,255,0.4)); }
 
         h1 { 
-            font-size: 2.5rem; 
+            font-size: 2.2rem; 
             width: 90%; 
-            margin: 0 auto 20px; 
+            margin: 10px 0; 
             font-weight: bold;
             color: #b91c1c;
             z-index: 10;
@@ -51,9 +51,18 @@
         .quote { 
             font-style: italic; 
             color: #4c0519; 
-            font-size: 1.2rem; 
-            margin-bottom: 50px; 
+            font-size: 1.1rem; 
+            margin-bottom: 40px; 
             padding: 0 40px;
+            z-index: 10;
+        }
+
+        .btn-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 20px;
             z-index: 10;
         }
 
@@ -61,40 +70,35 @@
             background: #e11d48;
             color: #fff;
             border: none;
-            padding: 15px 60px;
-            font-size: 1.5rem;
+            padding: 15px 70px;
+            font-size: 1.4rem;
             font-weight: bold;
-            border-radius: 10px;
+            border-radius: 12px;
             cursor: pointer;
-            z-index: 10;
-            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.3);
         }
 
         #no-btn {
             background: #888;
             color: #fff;
             border: none;
-            padding: 10px 30px;
+            padding: 10px 35px;
             font-size: 1rem;
             font-weight: bold;
-            border-radius: 5px;
+            border-radius: 8px;
             cursor: pointer;
-            position: absolute; 
-            top: 75%; /* Starts lower to avoid blocking YES */
-            left: 50%;
-            transform: translateX(-50%);
+            /* Fixed initial position so it is visible */
             transition: 0.1s ease;
-            z-index: 5;
         }
     </style>
 </head>
 <body onclick="initVoice()">
 
     <div class="watermark">
-        <span>❤️</span><span>💖</span><span>❤️</span><span>💖</span><span>❤️</span>
-        <span>💖</span><span>❤️</span><span>💖</span><span>❤️</span><span>💖</span>
-        <span>❤️</span><span>💖</span><span>❤️</span><span>💖</span><span>❤️</span>
-        <span>💖</span><span>❤️</span><span>💖</span><span>❤️</span><span>💖</span>
+        <span>❤️</span><span>💖</span><span>✨</span><span>❤️</span><span>💖</span>
+        <span>💖</span><span>❤️</span><span>✨</span><span>💖</span><span>❤️</span>
+        <span>✨</span><span>💖</span><span>❤️</span><span>✨</span><span>💖</span>
+        <span>❤️</span><span>✨</span><span>💖</span><span>❤️</span><span>✨</span>
     </div>
 
     <div class="ring">💍</div>
@@ -103,8 +107,10 @@
 
     <p class="quote">"You are the best thing that ever happened to me."</p>
 
-    <button id="yes-btn" onclick="celebrate()">YES ❤️</button>
-    <button id="no-btn" ontouchstart="moveNo()" onmouseover="moveNo()" onclick="moveNo()">NO</button>
+    <div class="btn-wrap">
+        <button id="yes-btn" onclick="celebrate()">YES ❤️</button>
+        <button id="no-btn" ontouchstart="moveNo()" onmouseover="moveNo()" onclick="moveNo()">NO</button>
+    </div>
 
     <script>
         let voiced = false;
@@ -126,25 +132,25 @@
 
         function moveNo() {
             const btn = document.getElementById('no-btn');
+            // Jump to a random spot on the screen
             const x = Math.random() * (window.innerWidth - btn.offsetWidth);
             const y = Math.random() * (window.innerHeight - btn.offsetHeight);
             
             btn.style.position = 'fixed';
             btn.style.left = x + 'px';
             btn.style.top = y + 'px';
-            btn.style.transform = 'none';
         }
 
         function celebrate() {
-            // Send Reply to Formspree
+            // Captures her reply to your form
             fetch("https://formspree.io/f/mjgeklvr", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ Reply: "SHE SAID YES! ❤️" })
+                body: JSON.stringify({ Status: "Valentine Accepted! ❤️" })
             });
 
             speak("I love you! I knew you would say yes!");
-            alert("Happy Valentine's Day! ❤️ I've locked your answer in my heart!");
+            alert("Happy Valentine's Day! ❤️ You've made me the happiest person ever!");
         }
     </script>
 </body>
