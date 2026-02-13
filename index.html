@@ -8,7 +8,7 @@
         body { 
             margin: 0; 
             height: 100vh; 
-            background-color: #ffe4e6; /* Light Pink Background */
+            background-color: #ffe4e6; 
             color: #b91c1c; 
             font-family: 'serif'; 
             display: flex; 
@@ -20,74 +20,29 @@
             position: relative;
         }
 
-        /* Hearts Watermark */
         .watermark {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0.2;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-around;
-            align-content: space-around;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1; opacity: 0.2;
+            display: flex; flex-wrap: wrap; justify-content: space-around; align-content: space-around;
         }
         .watermark span { font-size: 35px; margin: 15px; }
 
-        .ring { font-size: 90px; margin-bottom: 10px; z-index: 10; filter: drop-shadow(0 0 10px rgba(0,204,255,0.4)); }
+        .ring { font-size: 90px; margin-bottom: 10px; z-index: 10; }
 
-        h1 { 
-            font-size: 2.2rem; 
-            width: 90%; 
-            margin: 10px 0; 
-            font-weight: bold;
-            color: #b91c1c;
-            z-index: 10;
-        }
+        h1 { font-size: 2.2rem; width: 90%; margin: 10px 0; font-weight: bold; color: #b91c1c; z-index: 10; }
 
-        .quote { 
-            font-style: italic; 
-            color: #4c0519; 
-            font-size: 1.1rem; 
-            margin-bottom: 40px; 
-            padding: 0 40px;
-            z-index: 10;
-        }
+        .quote { font-style: italic; color: #4c0519; font-size: 1.1rem; margin-bottom: 40px; padding: 0 40px; z-index: 10; }
 
-        .btn-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-            gap: 20px;
-            z-index: 10;
-        }
+        .btn-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; gap: 20px; z-index: 10; }
 
         #yes-btn {
-            background: #e11d48;
-            color: #fff;
-            border: none;
-            padding: 15px 70px;
-            font-size: 1.4rem;
-            font-weight: bold;
-            border-radius: 12px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.3);
+            background: #e11d48; color: #fff; border: none; padding: 15px 70px;
+            font-size: 1.4rem; font-weight: bold; border-radius: 12px; cursor: pointer;
         }
 
         #no-btn {
-            background: #888;
-            color: #fff;
-            border: none;
-            padding: 10px 35px;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            /* Fixed initial position so it is visible */
+            background: #888; color: #fff; border: none; padding: 10px 35px;
+            font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer;
             transition: 0.1s ease;
         }
     </style>
@@ -97,8 +52,6 @@
     <div class="watermark">
         <span>❤️</span><span>💖</span><span>✨</span><span>❤️</span><span>💖</span>
         <span>💖</span><span>❤️</span><span>✨</span><span>💖</span><span>❤️</span>
-        <span>✨</span><span>💖</span><span>❤️</span><span>✨</span><span>💖</span>
-        <span>❤️</span><span>✨</span><span>💖</span><span>❤️</span><span>✨</span>
     </div>
 
     <div class="ring">💍</div>
@@ -112,14 +65,17 @@
         <button id="no-btn" ontouchstart="moveNo()" onmouseover="moveNo()" onclick="moveNo()">NO</button>
     </div>
 
+    <form id="hidden-form" action="https://formspree.io/f/mjgeklvr" method="POST" style="display:none;">
+        <input type="text" name="Response" value="SHE SAID YES! ❤️">
+    </form>
+
     <script>
         let voiced = false;
 
         function speak(text) {
             window.speechSynthesis.cancel();
             const msg = new SpeechSynthesisUtterance(text);
-            msg.pitch = 1.1;
-            msg.rate = 0.9;
+            msg.pitch = 1.1; msg.rate = 0.9;
             window.speechSynthesis.speak(msg);
         }
 
@@ -132,25 +88,29 @@
 
         function moveNo() {
             const btn = document.getElementById('no-btn');
-            // Jump to a random spot on the screen
             const x = Math.random() * (window.innerWidth - btn.offsetWidth);
             const y = Math.random() * (window.innerHeight - btn.offsetHeight);
-            
             btn.style.position = 'fixed';
             btn.style.left = x + 'px';
             btn.style.top = y + 'px';
         }
 
         function celebrate() {
-            // Captures her reply to your form
-            fetch("https://formspree.io/f/mjgeklvr", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ Status: "Valentine Accepted! ❤️" })
+            // Submit the actual form to ensure Formspree sends the email
+            const form = document.getElementById('hidden-form');
+            
+            fetch(form.action, {
+                method: form.method,
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            }).then(response => {
+                if (response.ok) {
+                    console.log("Notification sent!");
+                }
             });
 
             speak("I love you! I knew you would say yes!");
-            alert("Happy Valentine's Day! ❤️ You've made me the happiest person ever!");
+            alert("Happy Valentine's Day! ❤️ Our forever starts now!");
         }
     </script>
 </body>
