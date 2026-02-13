@@ -3,155 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Forever Valentine ❤️</title>
+    <title>Valentine Proposal</title>
     <style>
-        :root { --gold: #ffd700; --red: #b91c1c; --soft-red: #fecaca; }
-        body { margin: 0; height: 100vh; background: #000; color: white; font-family: 'Times New Roman', serif; display: flex; justify-content: center; align-items: center; overflow: hidden; }
-
-        /* Falling Rose Petals */
-        .petals { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; z-index: 1; }
-        .petal { position: absolute; background: #ff4d4d; border-radius: 150% 0 150% 0; opacity: 0.7; animation: fall linear infinite; }
-        @keyframes fall {
-            0% { transform: translateY(-10vh) rotate(0deg); }
-            100% { transform: translateY(110vh) rotate(360deg); }
+        body { 
+            margin: 0; 
+            height: 100vh; 
+            background: radial-gradient(circle, #2a0505 0%, #000 100%); 
+            color: #ffcc00; 
+            font-family: 'Georgia', serif; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center;
+            overflow: hidden;
         }
 
-        .container { 
-            position: relative; z-index: 10; 
-            background: rgba(185, 28, 28, 0.1); 
-            backdrop-filter: blur(20px); 
-            padding: 40px 30px; 
-            border-radius: 20px; 
-            border: 2px solid var(--gold); 
-            text-align: center; 
-            width: 85%; max-width: 400px; 
-            box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
+        .ring { font-size: 100px; margin-bottom: 20px; filter: drop-shadow(0 0 15px #00ccff); }
+
+        h1 { 
+            font-size: 2.5rem; 
+            width: 90%; 
+            margin: 0 auto 30px; 
+            line-height: 1.2;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
         }
 
-        .heart { font-size: 100px; animation: beat 1s infinite alternate; filter: drop-shadow(0 0 20px var(--red)); }
-        @keyframes beat { from { transform: scale(1); } to { transform: scale(1.1); } }
-
-        h1 { color: var(--gold); letter-spacing: 2px; }
-        #status-msg { font-style: italic; color: var(--soft-red); min-height: 50px; margin-bottom: 20px; }
-
-        input { 
-            width: 85%; padding: 15px; border-radius: 10px; border: 1px solid var(--gold); 
-            background: rgba(0,0,0,0.7); color: white; outline: none; margin-bottom: 20px; text-align: center;
+        .quote { 
+            font-style: italic; 
+            color: #ffffff; 
+            font-size: 1.1rem; 
+            margin-bottom: 50px; 
+            padding: 0 40px;
+            opacity: 0.9;
         }
 
-        .btn { 
-            background: var(--gold); color: #000; padding: 15px; border: none; 
-            border-radius: 5px; font-weight: bold; cursor: pointer; 
-            text-transform: uppercase;
+        /* BUTTON STYLES */
+        .btn-container {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
         }
 
-        /* Proposal Overlay */
-        #final-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-            background: radial-gradient(circle, #450a0a 0%, #000 100%); 
-            display: none; flex-direction: column; align-items: center; 
-            justify-content: center; z-index: 100; text-align: center;
+        #yes-btn {
+            background: #ffcc00;
+            color: #000;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 10;
         }
 
-        .btn-group { display: flex; gap: 20px; margin-top: 30px; position: relative; width: 100%; justify-content: center; }
-        
         #no-btn {
-            position: absolute; /* Allows movement */
-            transition: 0.2s ease;
-            background: #444; color: white;
+            background: #444;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            position: absolute; /* Essential for moving */
+            transition: 0.1s;
+            z-index: 5;
         }
-        #yes-btn { padding: 15px 40px; font-size: 1.2rem; }
     </style>
 </head>
-<body onclick="startValentine()">
+<body>
 
-<div class="petals" id="petalContainer"></div>
+    <div class="ring">💍</div>
 
-<div class="container" id="main-ui">
-    <div class="heart">❤️</div>
-    <h1>Valentine's Day</h1>
-    <p id="status-msg">Touch the heart to begin...</p>
-    <input type="text" id="loveMsg" placeholder="Tell me something sweet...">
-    <button class="btn" style="width:100%" onclick="sendLove()">Send ❤️</button>
-</div>
+    <h1>Will you be my Valentine forever?</h1>
 
-<div id="final-screen">
-    <div style="font-size: 80px;">💍</div>
-    <h1 style="color: var(--gold);">Will you be my Valentine forever?</h1>
-    <p style="padding: 0 40px;">"You are the best thing that ever happened to me."</p>
-    
-    <div class="btn-group">
-        <button id="yes-btn" class="btn" onclick="celebrate()">YES ❤️</button>
-        <button id="no-btn" class="btn" onmouseover="moveNo()" onclick="moveNo()">NO</button>
+    <p class="quote">"You are the best thing that ever happened to me."</p>
+
+    <div class="btn-container">
+        <button id="yes-btn" onclick="celebrate()">YES ❤️</button>
+        <button id="no-btn" onmouseover="moveNo()" onclick="moveNo()">NO</button>
     </div>
-</div>
 
-<script>
-    // Create Petals
-    const container = document.getElementById('petalContainer');
-    for(let i=0; i<25; i++) {
-        const p = document.createElement('div');
-        p.className = 'petal';
-        p.style.width = p.style.height = (Math.random()*15+10)+'px';
-        p.style.left = Math.random()*100+'vw';
-        p.style.animationDuration = (Math.random()*3+5)+'s';
-        container.appendChild(p);
-    }
-
-    let started = false;
-    let count = 0;
-
-    function speak(text) {
-        window.speechSynthesis.cancel();
-        const msg = new SpeechSynthesisUtterance(text);
-        msg.pitch = 0.9; msg.rate = 0.85;
-        window.speechSynthesis.speak(msg);
-    }
-
-    function startValentine() {
-        if(!started) {
-            speak("Happy Valentine's Day. Tell me three reasons why you love me to see your surprise.");
-            document.getElementById('status-msg').innerText = "I am listening...";
-            started = true;
+    <script>
+        // Use a cute voice for the proposal
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.pitch = 1.2;
+            msg.rate = 0.9;
+            window.speechSynthesis.speak(msg);
         }
-    }
 
-    function sendLove() {
-        const input = document.getElementById('loveMsg');
-        if(!input.value) return;
-        count++;
-        speak("I love that too.");
-        
-        fetch("https://formspree.io/f/mjgeklvr", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ note: input.value })
-        });
+        // Run this when the page loads
+        window.onload = () => {
+            speak("Will you be my Valentine forever? You are the best thing that ever happened to me.");
+        };
 
-        input.value = "";
-        if(count >= 3) {
-            document.getElementById('main-ui').style.display = 'none';
-            document.getElementById('final-screen').style.display = 'flex';
-            speak("Will you be my Valentine forever?");
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            // Calculate random position within the visible window
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.position = 'fixed'; // Make sure it jumps relative to the whole screen
         }
-    }
 
-    // THE MOVEABLE NO BUTTON LOGIC
-    function moveNo() {
-        const btn = document.getElementById('no-btn');
-        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
-        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
-        btn.style.left = x + 'px';
-        btn.style.top = y + 'px';
-        btn.style.position = 'fixed';
-    }
-
-    function celebrate() {
-        speak("I knew it! I love you so much. Happy Valentine's Day!");
-        alert("Yay! You said YES! ❤️");
-        location.reload();
-    }
-</script>
+        function celebrate() {
+            speak("I love you! I knew you would say yes!");
+            alert("Happy Valentine's Day! ❤️ You made me the happiest person!");
+        }
+    </script>
 
 </body>
 </html>
