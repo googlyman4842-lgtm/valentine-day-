@@ -10,30 +10,30 @@
             height: 100vh; 
             background: radial-gradient(circle, #2a0505 0%, #000 100%); 
             color: #ffcc00; 
-            font-family: 'Georgia', serif; 
+            font-family: 'serif'; 
             display: flex; 
             flex-direction: column; 
             align-items: center; 
             justify-content: center; 
             text-align: center;
             overflow: hidden;
-            touch-action: manipulation;
         }
 
         .ring { font-size: 100px; margin-bottom: 20px; filter: drop-shadow(0 0 15px #00ccff); }
 
         h1 { 
-            font-size: 2.2rem; 
+            font-size: 2.5rem; 
             width: 90%; 
-            margin: 0 auto 20px; 
+            margin: 0 auto 30px; 
             font-weight: bold;
+            color: #ffcc00;
         }
 
         .quote { 
             font-style: italic; 
             color: #ffffff; 
             font-size: 1.1rem; 
-            margin-bottom: 60px; 
+            margin-bottom: 50px; 
             padding: 0 40px;
         }
 
@@ -46,8 +46,7 @@
             font-weight: bold;
             border-radius: 10px;
             cursor: pointer;
-            display: block;
-            margin-bottom: 20px;
+            z-index: 10;
         }
 
         #no-btn {
@@ -59,8 +58,13 @@
             font-weight: bold;
             border-radius: 5px;
             cursor: pointer;
-            position: absolute; /* Needed for movement */
+            position: absolute; 
+            /* Start the NO button away from the YES button */
+            top: 75%;
+            left: 50%;
+            transform: translateX(-50%);
             transition: 0.1s ease;
+            z-index: 5;
         }
     </style>
 </head>
@@ -86,7 +90,6 @@
             window.speechSynthesis.speak(msg);
         }
 
-        // Voice triggers on the first touch anywhere
         function initVoice() {
             if (!voiced) {
                 speak("Will you be my Valentine forever? You are the best thing that ever happened to me.");
@@ -96,13 +99,14 @@
 
         function moveNo() {
             const btn = document.getElementById('no-btn');
-            // This math keeps the button inside the visible phone screen
+            // Ensure it jumps to a random spot that isn't covering the YES button
             const x = Math.random() * (window.innerWidth - btn.offsetWidth);
             const y = Math.random() * (window.innerHeight - btn.offsetHeight);
             
             btn.style.position = 'fixed';
             btn.style.left = x + 'px';
             btn.style.top = y + 'px';
+            btn.style.transform = 'none';
         }
 
         function celebrate() {
