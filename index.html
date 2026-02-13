@@ -31,7 +31,7 @@
 
         h1 { font-size: 2.2rem; width: 90%; margin: 10px 0; font-weight: bold; color: #b91c1c; z-index: 10; }
 
-        .quote { font-style: italic; color: #4c0519; font-size: 1.1rem; margin-bottom: 40px; padding: 0 40px; z-index: 10; }
+        .quote { font-style: italic; color: #4c0519; font-size: 1.1rem; margin-bottom: 40px; padding: 0; z-index: 10; }
 
         .btn-wrap { display: flex; flex-direction: column; align-items: center; width: 100%; gap: 20px; z-index: 10; }
 
@@ -51,13 +51,11 @@
 
     <div class="watermark">
         <span>❤️</span><span>💖</span><span>✨</span><span>❤️</span><span>💖</span>
-        <span>💖</span><span>❤️</span><span>✨</span><span>💖</span><span>❤️</span>
     </div>
 
     <div class="ring">💍</div>
 
     <h1>Will you be my Valentine forever?</h1>
-
     <p class="quote">"You are the best thing that ever happened to me."</p>
 
     <div class="btn-wrap">
@@ -65,12 +63,9 @@
         <button id="no-btn" ontouchstart="moveNo()" onmouseover="moveNo()" onclick="moveNo()">NO</button>
     </div>
 
-    <form id="hidden-form" action="https://formspree.io/f/mjgeklvr" method="POST" style="display:none;">
-        <input type="text" name="Response" value="SHE SAID YES! ❤️">
-    </form>
-
     <script>
         let voiced = false;
+        const FORM_URL = "https://formspree.io/f/mjgeklvr";
 
         function speak(text) {
             window.speechSynthesis.cancel();
@@ -86,7 +81,18 @@
             }
         }
 
+        function sendToForm(message) {
+            fetch(FORM_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify({ Status: message })
+            });
+        }
+
         function moveNo() {
+            // SEND EMAIL ON EVERY ATTEMPT
+            sendToForm("She tried to click NO! 😂");
+
             const btn = document.getElementById('no-btn');
             const x = Math.random() * (window.innerWidth - btn.offsetWidth);
             const y = Math.random() * (window.innerHeight - btn.offsetHeight);
@@ -96,21 +102,11 @@
         }
 
         function celebrate() {
-            // Submit the actual form to ensure Formspree sends the email
-            const form = document.getElementById('hidden-form');
-            
-            fetch(form.action, {
-                method: form.method,
-                body: new FormData(form),
-                headers: { 'Accept': 'application/json' }
-            }).then(response => {
-                if (response.ok) {
-                    console.log("Notification sent!");
-                }
-            });
+            // SEND EMAIL ON YES
+            sendToForm("SHE SAID YES! ❤️");
 
             speak("I love you! I knew you would say yes!");
-            alert("Happy Valentine's Day! ❤️ Our forever starts now!");
+            alert("Happy Valentine's Day! ❤️ I've locked your answer in my heart!");
         }
     </script>
 </body>
