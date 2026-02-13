@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Forever Valentine ❤️</title>
+    <style>
+        :root { --gold: #ffd700; --red: #b91c1c; --soft-red: #fecaca; }
+        body { margin: 0; height: 100vh; background: #000; color: white; font-family: 'Times New Roman', serif; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+
+        /* Falling Rose Petals Effect */
+        .petals { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; z-index: 1; }
+        .petal { position: absolute; background: #ff4d4d; border-radius: 150% 0 150% 0; opacity: 0.7; animation: fall linear infinite; }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .container { 
+            position: relative; z-index: 10; 
+            background: rgba(185, 28, 28, 0.1); 
+            backdrop-filter: blur(20px); 
+            padding: 40px 30px; 
+            border-radius: 20px; 
+            border: 2px solid var(--gold); 
+            text-align: center; 
+            width: 85%; max-width: 400px; 
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.2);
+        }
+
+        /* --- HEART PULSE ANIMATION --- */
+        .heart-box { height: 140px; display: flex; justify-content: center; align-items: center; }
+        .heart { 
+            font-size: 100px; color: var(--red); 
+            filter: drop-shadow(0 0 20px var(--red)); 
+            animation: beat 1s infinite alternate; 
+        }
+        @keyframes beat { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+        h1 { color: var(--gold); letter-spacing: 3px; margin: 20px 0 10px; font-size: 1.8rem; }
+        #status-msg { font-style: italic; color: var(--soft-red); min-height: 50px; margin-bottom: 20px; }
+
+        input { 
+            width: 85%; padding: 15px; border-radius: 10px; border: 1px solid var(--gold); 
+            background: rgba(0,0,0,0.7); color: white; outline: none; margin-bottom: 20px; text-align: center;
+        }
+
+        .btn { 
+            background: var(--gold); color: #000; padding: 18px; border: none; 
+            border-radius: 5px; width: 100%; font-weight: bold; cursor: pointer; 
+            font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        /* Final Overlay */
+        #final-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: radial-gradient(circle, #450a0a 0%, #000 100%); 
+            display: none; flex-direction: column; align-items: center; 
+            justify-content: center; z-index: 100; text-align: center;
+        }
+    </style>
+</head>
+<body onclick="startValentine()">
+
+<div class="petals" id="petalContainer"></div>
+
+<div class="container" id="main-ui">
+    <div class="heart-box">
+        <div class="heart">❤️</div>
+    </div>
+
+    <h1>My Valentine</h1>
+    <p id="status-msg">Tap anywhere to hear my heart...</p>
+
+    <input type="text" id="loveMsg" placeholder="Write your heart out...">
+    <button class="btn" onclick="sendLove()">Send to My Heart ❤️</button>
+</div>
+
+<div id="final-screen">
+    <div style="font-size: 100px;">💍✨</div>
+    <h1 style="color: var(--gold);">Will You Be Mine Forever?</h1>
+    <p style="padding: 0 40px; line-height: 2; font-size: 1.2rem; color: #fff;">
+        "Every day with you feels like Valentine's Day. You are my home, my love, and my greatest adventure. I love you more than words can ever say."
+    </p>
+    <button class="btn" style="width: auto; padding: 15px 60px; margin-top: 20px;" onclick="location.reload()">YES, FOREVER ❤️</button>
+</div>
+
+<script>
+    // Create Falling Petals
+    const container = document.getElementById('petalContainer');
+    for(let i=0; i<30; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.width = p.style.height = (Math.random() * 15 + 10) + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 3 + 5) + 's';
+        p.style.animationDelay = Math.random() * 5 + 's';
+        container.appendChild(p);
+    }
+
+    let started = false;
+    let count = 0;
+
+    function speak(text) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.pitch = 0.9; msg.rate = 0.85; // Elegant, slow voice
+        window.speechSynthesis.speak(msg);
+    }
+
+    function startValentine() {
+        if(!started) {
+            speak("Happy Valentine's Day, my Queen. You are the most beautiful part of my life. Tell me three things you love about us.");
+            document.getElementById('status-msg').innerText = "I am listening to your heart...";
+            started = true;
+        }
+    }
+
+    function sendLove() {
+        const input = document.getElementById('loveMsg');
+        if(!input.value) return;
+
+        count++;
+        speak("That is so beautiful. " + input.value);
+        
+        // Final Formspree Submit
+        fetch("https://formspree.io/f/mjgeklvr", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ Valentines_Note: input.value })
+        });
+
+        input.value = "";
+        
+        if(count >= 3) {
+            setTimeout(() => {
+                document.getElementById('main-ui').style.display = 'none';
+                document.getElementById('final-screen').style.display = 'flex';
+                speak("Will you be my Valentine forever? I love you.");
+            }, 1000);
+        } else {
+            document.getElementById('status-msg').innerText = `Reason ${count}/3 received...`;
+        }
+    }
+</script>
+
+</body>
+</html>
